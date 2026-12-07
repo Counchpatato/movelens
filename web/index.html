@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoveLens 学术英语引言语步体检器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <h1>MoveLens <span>学术英语引言语步体检器</span></h1>
+    <p class="sub">粘贴英文学术论文引言，查看 Swales CARS 语步标注与结构自查提示。</p>
+    <div class="badges" id="modelBadges"></div>
+  </div>
+</header>
+
+<main class="wrap main">
+
+  <section class="panel input-panel">
+    <div class="panel-head">
+      <h2>输入</h2>
+      <div class="examples" id="exampleBtns"></div>
+    </div>
+    <textarea id="input" spellcheck="false"
+      placeholder="把论文 Introduction 粘贴到这里（英文，建议 150 词以上）。&#10;&#10;或者点上面的示例按钮看效果。"></textarea>
+    <div class="input-foot">
+      <div class="stat" id="inputStat">0 词 · 0 句</div>
+      <div class="btns">
+        <button id="clearBtn" class="ghost">清空</button>
+        <button id="analyzeBtn" class="primary">开始体检</button>
+      </div>
+    </div>
+    <p class="hint">全部计算在你的浏览器里完成，文本不会上传到任何服务器。</p>
+    <p class="hint" id="inputError" role="status" hidden></p>
+  </section>
+
+  <section class="panel result-panel">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="moves">语步标注</button>
+      <button class="tab" data-tab="diag">结构诊断</button>
+      <button class="tab" data-tab="meta">元话语</button>
+      <button class="tab" data-tab="ai">写作节奏</button>
+    </div>
+
+    <div class="tab-body" id="tabMoves">
+      <div class="empty" id="emptyMoves">
+        <p>还没有内容。粘贴一段 Introduction，或者点一个示例。</p>
+      </div>
+      <div id="movesContent" hidden>
+        <div class="legend" id="moveLegend"></div>
+        <p class="note" id="agreeNote"></p>
+        <div class="annotated" id="annotated"></div>
+        <div class="detail" id="sentDetail" hidden></div>
+      </div>
+    </div>
+
+    <div class="tab-body" id="tabDiag" hidden>
+      <div id="diagContent"></div>
+    </div>
+
+    <div class="tab-body" id="tabMeta" hidden>
+      <div id="metaContent"></div>
+    </div>
+
+    <div class="tab-body" id="tabAi" hidden>
+      <div id="aiContent"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <h3>模型与数据</h3>
+        <p>语步分类器训练自公开数据集 <b>CaRS-50</b>（Lam &amp; Nnamoko, 2025, CC BY 4.0,
+          doi:10.17632/kwr9s5c4nk.1）：50 篇 BioRxiv 论文引言，1297 句，
+          由学术英语讲师逐句标注 Move 与 Step。</p>
+        <p class="mono" id="footMetrics"></p>
+      </div>
+      <div>
+        <h3>必须知道的局限</h3>
+        <ul>
+          <li>交叉验证使用<b>生物学</b>引言。人文社科文本上的效果仍待独立验证。</li>
+          <li>两个模型共用训练语料和结构信号。分歧可以提示人工复核，一致的结果也可能判错。</li>
+          <li>写作节奏页提供句长、句首和表达用语的自查统计。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="theory">理论框架：Swales (1990, 2004) CARS 模型 · Hyland (2005) 元话语分类 ·
+      报告指标来自用于选参的 5 折文档分组交叉验证。</p>
+  </div>
+</footer>
+
+<script src="model.js"></script>
+<script src="engine.js"></script>
+<script src="lexicons.js"></script>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
