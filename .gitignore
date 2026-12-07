@@ -1,0 +1,12 @@
+# 训练中间产物与本地下载的源数据
+data/cars50/
+data/ds.json
+data/urls.txt
+data/t.xml
+data/t2.xml
+data/cars50_api.json
+train/js_pred.json
+shots/
+__pycache__/
+*.pyc
+.DS_Store
